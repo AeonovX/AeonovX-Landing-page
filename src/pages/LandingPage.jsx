@@ -1,36 +1,38 @@
 import React, { useEffect } from 'react';
-import Hero from '../components/aeonovx/Hero';
-import OversizedWord from '../components/aeonovx/OversizedWord';
-import Philosophy from '../components/aeonovx/Philosophy';
 import Header from '../components/aeonovx/Header';
-import Manifesto from '../components/aeonovx/Manifesto'; // New Component
-import IntelligenceStack from '../components/aeonovx/IntelligenceStack';
-import Platforms from '../components/aeonovx/Platforms';
-import Research from '../components/aeonovx/Research';
-import ForwardVision from '../components/aeonovx/ForwardVision';
+import Hero from '../components/aeonovx/Hero';
+import BeliefStatement from '../components/aeonovx/BeliefStatement';
+import About from '../components/aeonovx/About';
+import ProductsEntrance from '../components/aeonovx/ProductsEntrance';
+import Products from '../components/aeonovx/Products';
+import Philosophy from '../components/aeonovx/Philosophy';
+import CredibilityStrip from '../components/aeonovx/CredibilityStrip';
+import Contact from '../components/aeonovx/Contact';
 import Footer from '../components/aeonovx/Footer';
 
 const LandingPage = () => {
-  
+
   useEffect(() => {
     // Reset scroll on load
     window.scrollTo(0, 0);
-      <Header />
   }, []);
 
   return (
-    <div className="bg-black text-white selection:bg-white selection:text-black">
-      <Hero />
-      <OversizedWord word="INTELLIGENCE" />
-      <Philosophy />
-      <Manifesto /> 
-      <OversizedWord word="ARCHITECTURE" />
-      <IntelligenceStack />
-      <OversizedWord word="SYSTEMS" />
-      <Platforms />
-      <OversizedWord word="INFRASTRUCTURE" />
-      <Research />
-      <ForwardVision />
+    <div className="bg-black text-white selection:bg-white selection:text-black font-sans relative">
+      {/* Global Film Grain Overlay */}
+      <div className="fixed -inset-[50%] bg-noise opacity-[0.03] pointer-events-none z-[9999] animate-noise"></div>
+
+      <Header />
+      <main className="relative z-10">
+        <Hero />
+        <BeliefStatement />
+        <About />
+        <ProductsEntrance />
+        <Products />
+        <Philosophy />
+        <CredibilityStrip />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );
