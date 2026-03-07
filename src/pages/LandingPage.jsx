@@ -18,12 +18,9 @@ const LandingPage = () => {
   }, []);
 
   return (
-    <div className="bg-black text-white selection:bg-white selection:text-black font-sans relative">
-      {/* Global Film Grain Overlay */}
-      <div className="fixed -inset-[50%] bg-noise opacity-[0.03] pointer-events-none z-[9999] animate-noise"></div>
-
+    <div className="bg-background text-foreground font-sans relative min-h-screen">
       <Header />
-      <main className="relative z-10">
+      <main className="relative z-10 pt-20"> {/* Offset for header */}
         <Hero />
         <BeliefStatement />
         <About />

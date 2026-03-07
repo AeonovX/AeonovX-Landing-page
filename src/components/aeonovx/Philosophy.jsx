@@ -1,73 +1,53 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 const Philosophy = () => {
   return (
-    <section className="py-32 bg-background text-white px-6 md:px-20 border-t border-white/5">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-16 md:gap-32 pb-32">
-        {/* Left Column */}
-        <div className="md:w-1/3">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-xs font-bold tracking-[0.2em] uppercase text-white/50 mb-8"
-          >
-            How we think
-          </motion.p>
+    <section className="bg-background text-foreground border-b border-border">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-border">
+
+        {/* Left Info Column */}
+        <div className="lg:col-span-4 p-6 md:p-12 border-b lg:border-b-0 lg:border-r border-border flex flex-col">
+          <p className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground mb-8">
+            003 — Architecture
+          </p>
+
+          <div className="mt-auto hidden lg:block">
+            <div className="w-full h-px bg-border my-6"></div>
+            <div className="w-full h-px bg-border my-6 opacity-50"></div>
+            <div className="w-full h-px bg-border my-6 opacity-25"></div>
+          </div>
         </div>
 
-        {/* Right Column */}
-        <div className="md:w-2/3">
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-3xl md:text-5xl font-serif text-white/90 mb-12 leading-[1.2]"
-          >
-            The world is not short of technology. It is short of technology that understands people.
-          </motion.h3>
+        {/* Right Content Column */}
+        <div className="lg:col-span-8 p-6 md:p-12 xl:p-24 bg-secondary">
+          <h3 className="text-3xl md:text-5xl font-serif text-foreground mb-16 leading-[1.2] max-w-3xl">
+            The world is not short of technology. <br />
+            It is short of technology that understands people.
+          </h3>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-8 text-lg font-light text-white/60 leading-relaxed max-w-3xl"
-          >
+          <div className="space-y-8 text-lg text-muted-foreground leading-relaxed max-w-2xl">
             <p>
               Most platforms are built around what technology can do. We build around what people actually need — the simple, human desire to feel oriented in an increasingly complex world.
             </p>
             <p>
-              At AeonovX, we do not start with a market gap. We start with a feeling — the friction of a moment, the confusion of a system, the loneliness of a crowd. We ask what a platform would need to be to make that better. Then we build it.
+              At AeonovX, we do not start with a market gap. We start with a friction point — the confusion of a system, the loneliness of a crowd. We ask what an architecture would need to be to resolve that state. Then we engineer it.
             </p>
             <p>
-              OwnPager comes from the feeling of arriving somewhere new and not knowing where the life is. GoZeroing comes from the feeling of asking the same question a hundred different ways and never quite getting the answer you were looking for.
+              OwnPager comes from the friction of arriving somewhere new. GoZeroing comes from the friction of asking the same question and never building context.
             </p>
-            <p>
-              Both platforms exist because the feeling was too familiar to ignore.
+            <p className="text-foreground font-medium pt-8 border-t border-border">
+              Both systems exist because the friction was too familiar to ignore.
             </p>
-          </motion.div>
+          </div>
         </div>
       </div>
 
-      {/* Manifesto Pull Quote */}
-      <div className="relative py-32 border-t border-white/10 flex items-center justify-center text-center overflow-hidden">
-        {/* Background Image */}
-        <img src="/images/abstract.png" alt="Abstract Architecture" className="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-transparent to-background pointer-events-none" />
-
-        <motion.blockquote
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className="relative z-10 text-4xl md:text-6xl lg:text-7xl font-serif italic font-light max-w-5xl leading-[1.1] text-white/90 px-6"
-        >
-          "We are not building for the world as it is. We are building for the world that is becoming."
-        </motion.blockquote>
+      {/* Manifesto Pull Quote - Stark, Typographic */}
+      <div className="max-w-[1400px] mx-auto border-x border-t border-border bg-foreground text-background py-32 px-6">
+        <blockquote className="text-3xl md:text-5xl lg:text-7xl font-serif max-w-5xl mx-auto text-center leading-[1.1]">
+          We are not building for the world as it is. <br className="hidden md:block" />
+          We are building for the world that is becoming.
+        </blockquote>
       </div>
     </section>
   );

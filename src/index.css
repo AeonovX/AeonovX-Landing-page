@@ -4,26 +4,51 @@
 
 @layer base {
   :root {
-    --background: 0 0% 2%;
-    --foreground: 0 0% 90%;
-    --card: 0 0% 4%;
-    --card-foreground: 0 0% 90%;
-    --popover: 0 0% 4%;
-    --popover-foreground: 0 0% 90%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 90%;
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 53%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 90%;
-    --destructive: 0 62.8% 30.6%;
+    --background: 0 0% 98%;
+    /* Stark alabaster white */
+    --foreground: 0 0% 5%;
+    /* Deep charcoal/black */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+    --primary: 0 0% 5%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 5%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 92%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 85%;
+    /* Sharp, clear grid lines */
+    --input: 0 0% 85%;
+    --ring: 0 0% 5%;
+    --radius: 0rem;
+    /* Brutalist, sharp edges */
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    /* Matte slate grey, not pure black */
+    --foreground: 0 0% 98%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
     --border: 0 0% 15%;
     --input: 0 0% 15%;
-    --ring: 0 0% 33%;
-    --radius: 0rem; /* Architectural look often implies sharp or minimal radius */
+    --ring: 0 0% 80%;
   }
 }
 
@@ -31,84 +56,58 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
-    overflow-x: hidden; /* Prevent horizontal scroll due to animations */
+    overflow-x: hidden;
   }
-  
-  /* Smooth scrolling for the whole document */
+
   html {
     scroll-behavior: smooth;
   }
-  
-  /* Custom scrollbar for strictly architectural feel */
+
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
+    border-left: 1px solid hsl(var(--border));
   }
+
   ::-webkit-scrollbar-track {
-    background: #050505;
+    background: transparent;
   }
+
   ::-webkit-scrollbar-thumb {
-    background: #333;
+    background: hsl(var(--foreground));
     border-radius: 0px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #555;
   }
 }
 
 @layer utilities {
-  .bg-noise {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 200px 200px;
-  }
-  
-  .animate-noise {
-    animation: noise 0.2s infinite;
+
+  /* Structural Grid Background */
+  .bg-grid {
+    background-size: 50px 50px;
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px);
   }
 
-  .btn-shimmer {
-    position: relative;
-    overflow: hidden;
+  /* Snappy Hover Effects replacing Shimmer */
+  .btn-structural {
+    @apply relative overflow-hidden transition-all duration-300;
   }
-  
-  .btn-shimmer::after {
+
+  .btn-structural::before {
     content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 60%;
-    height: 100%;
-    background: linear-gradient(
-      to right,
-      transparent,
-      rgba(0, 0, 0, 0.12),
-      transparent
-    );
-    transform: skewX(-20deg) translateX(-150%);
-    animation: shimmer 3s infinite ease-in-out;
-    pointer-events: none;
+    @apply absolute inset-0 bg-foreground translate-y-[100%] transition-transform duration-300 ease-out z-0;
   }
-}
 
-@keyframes noise {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-5%, -5%); }
-  20% { transform: translate(-10%, 5%); }
-  30% { transform: translate(5%, -10%); }
-  40% { transform: translate(-5%, 15%); }
-  50% { transform: translate(-10%, 5%); }
-  60% { transform: translate(15%, 0); }
-  70% { transform: translate(0, 15%); }
-  80% { transform: translate(3%, 35%); }
-  90% { transform: translate(-10%, 10%); }
-}
+  .btn-structural:hover::before {
+    @apply translate-y-0;
+  }
 
-@keyframes shimmer {
-  0% { transform: skewX(-20deg) translateX(-150%); }
-  50% { transform: skewX(-20deg) translateX(150%); }
-  100% { transform: skewX(-20deg) translateX(150%); }
+  .btn-structural:hover span {
+    @apply text-background;
+  }
 }

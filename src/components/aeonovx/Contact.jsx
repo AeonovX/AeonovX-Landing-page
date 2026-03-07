@@ -1,49 +1,40 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 const Contact = () => {
     return (
-        <section id="contact" className="py-32 bg-white text-black px-6 md:px-20">
-            <div className="max-w-7xl mx-auto flex flex-col items-center justify-center text-center">
-                <motion.p
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    className="text-xs font-bold tracking-[0.2em] uppercase text-black/40 mb-12"
-                >
-                    Contact
-                </motion.p>
+        <section id="contact" className="bg-background text-foreground border-b border-border">
+            <div className="max-w-[1400px] mx-auto border-x border-border grid grid-cols-1 lg:grid-cols-12 min-h-[50vh]">
 
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8 }}
-                    className="text-4xl md:text-6xl font-serif tracking-tight mb-8"
-                >
-                    If you see what we see, let's talk.
-                </motion.h2>
+                {/* Left empty/structural col */}
+                <div className="hidden lg:flex lg:col-span-4 border-r border-border p-12 flex-col justify-between">
+                    <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground">004 — Access</span>
+                    <div className="space-y-2">
+                        <div className="w-full h-px bg-border"></div>
+                        <div className="w-[80%] h-px bg-border"></div>
+                        <div className="w-[60%] h-px bg-border"></div>
+                    </div>
+                </div>
 
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.1 }}
-                    className="text-lg md:text-xl text-black/60 font-light max-w-2xl mb-16 leading-relaxed"
-                >
-                    AeonovX is open to partnerships, investment conversations, and collaborations that align with our work. We do not respond to noise — but we do respond to genuine curiosity.
-                </motion.p>
+                {/* Content Col */}
+                <div className="lg:col-span-8 p-6 md:p-12 xl:p-24 flex flex-col justify-center bg-secondary">
+                    <h2 className="text-4xl md:text-5xl font-serif tracking-tight mb-8">
+                        If you see the architecture,<br /> initiate contact.
+                    </h2>
 
-                <motion.a
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                    href="mailto:contact@aeonovx.com"
-                    className="text-3xl md:text-5xl lg:text-7xl font-light hover:text-black/60 transition-colors border-b-2 border-transparent hover:border-black/20 pb-2"
-                >
-                    contact@aeonovx.com
-                </motion.a>
+                    <p className="text-lg text-muted-foreground max-w-2xl mb-16 leading-relaxed">
+                        AeonovX opens dialogue for strategic partnerships, capital allocation, and aligned intelligence collaborations. We filter noise. We respond to structural alignment.
+                    </p>
+
+                    <div className="mt-auto">
+                        <span className="block font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-4">Direct Channel</span>
+                        <a
+                            href="mailto:contact@aeonovx.com"
+                            className="text-2xl md:text-4xl lg:text-5xl font-serif hover:opacity-50 transition-opacity border-b border-foreground pb-2 inline-block"
+                        >
+                            contact@aeonovx.com
+                        </a>
+                    </div>
+                </div>
             </div>
         </section>
     );

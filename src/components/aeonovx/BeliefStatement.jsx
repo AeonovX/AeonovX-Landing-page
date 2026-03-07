@@ -1,23 +1,20 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 const BeliefStatement = () => {
     return (
-        <section className="relative min-h-[70vh] flex flex-col items-center justify-center bg-black text-white px-6 md:px-20 py-32 border-b border-white/5">
-            <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1.2, ease: "easeOut" }}
-                className="max-w-4xl text-center"
-            >
-                <p className="text-white/50 text-xs md:text-sm tracking-[0.3em] uppercase mb-8">
-                    We Believe
-                </p>
-                <h2 className="text-4xl md:text-6xl font-serif leading-tight">
-                    The most important platforms haven't been built yet.
-                </h2>
-            </motion.div>
+        <section className="relative min-h-[50vh] flex flex-col items-center justify-center bg-foreground text-background px-6 md:px-12 py-32 border-y border-border">
+            <div className="max-w-[1400px] w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-12">
+                <div className="md:col-span-3">
+                    <p className="font-mono text-sm tracking-widest uppercase opacity-50">
+                        001 — Core Thesis
+                    </p>
+                </div>
+                <div className="md:col-span-9">
+                    <h2 className="text-4xl md:text-6xl font-serif leading-[1.1] max-w-4xl">
+                        The most important platforms haven't been built yet.
+                    </h2>
+                </div>
+            </div>
         </section>
     );
 };

@@ -3,20 +3,18 @@ import { motion } from 'framer-motion';
 
 const ProductsEntrance = () => {
     return (
-        <section className="py-40 bg-black text-white px-6 md:px-20 flex flex-col items-center justify-center text-center">
-            <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1, ease: "easeOut" }}
-            >
-                <h2 className="text-4xl md:text-6xl font-serif tracking-tight mb-4">
-                    TWO PLATFORMS.
+        <section className="bg-foreground text-background px-6 md:px-12 flex flex-col items-center justify-center text-center border-y border-border">
+            <div className="w-full max-w-[1400px] border-l border-r border-border min-h-[40vh] flex flex-col items-center justify-center py-20">
+                <div className="border border-border p-8 inline-block mb-12">
+                    <span className="font-mono text-xs tracking-[0.3em] uppercase opacity-50 block mb-2">Portfolio</span>
+                    <span className="font-serif text-2xl">ACTIVE SYSTEMS</span>
+                </div>
+
+                <h2 className="text-4xl md:text-5xl font-serif tracking-tight mb-4 max-w-2xl leading-[1.1]">
+                    TWO PLATFORMS. <br />
+                    ONE STUDIO. ONE POINT OF VIEW.
                 </h2>
-                <p className="text-xl md:text-3xl font-light text-white/50">
-                    One studio. One point of view.
-                </p>
-            </motion.div>
+            </div>
         </section>
     );
 };
