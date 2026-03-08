@@ -1,59 +1,46 @@
 import React from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 const Hero = () => {
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const y = useTransform(scrollY, [0, 300], [0, 50]);
-
   return (
-    <section className="relative h-screen flex flex-col justify-center px-6 md:px-20 overflow-hidden bg-background">
-      <motion.div 
-        style={{ opacity, y }}
-        className="max-w-4xl z-10"
-      >
-        <motion.p 
+    <section className="relative min-h-[90vh] flex flex-col justify-between px-6 md:px-12 border-b border-border bg-grid bg-[length:40px_40px]">
+
+      {/* Top Meta Data */}
+      <div className="pt-12 flex justify-between items-start text-xs uppercase tracking-widest font-mono text-muted-foreground w-full max-w-[1400px] mx-auto">
+        <span className="border border-border px-3 py-1">SYS.REL.2026</span>
+        <span className="hidden md:inline-block border border-border px-3 py-1">DIGITAL INNOVATION LAB</span>
+        <span className="border border-border px-3 py-1">RIGA / EU</span>
+      </div>
+
+      <div className="flex-grow flex flex-col justify-center max-w-[1400px] mx-auto w-full py-24">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="text-sm md:text-base text-muted-foreground uppercase tracking-[0.2em] mb-6"
+          transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+          className="max-w-5xl"
         >
-          AeonovX
-        </motion.p>
-        
-        <motion.h1 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-          className="text-4xl md:text-6xl lg:text-7xl font-light leading-tight tracking-tight text-white mb-8"
-        >
-          Intelligence as <br/> Infrastructure.
-        </motion.h1>
+          <h1 className="text-5xl md:text-7xl lg:text-[6rem] font-serif leading-[1.05] tracking-tight mb-12 text-foreground">
+            Some things are built <br className="hidden lg:block" />
+            before the world is ready.
+          </h1>
 
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.8 }}
-          className="h-[1px] w-24 bg-white/20 mb-8"
-        />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-border pt-12">
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-lg">
+              AeonovX is a technology studio building platforms for how people will live, connect, and think — not how they do today. Abstracting the future into code.
+            </p>
 
-        <motion.p 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1 }}
-          className="text-lg md:text-xl text-muted-foreground max-w-lg font-light"
-        >
-          Building the foundational layers for long-term intelligence systems. 
-          Architectural. Restrained. Timeless.
-        </motion.p>
-      </motion.div>
+            <div className="flex flex-col sm:flex-row gap-4 items-start md:items-center">
+              <a href="#products" className="btn-structural group inline-flex border border-foreground bg-background px-8 py-4 text-sm font-medium uppercase tracking-widest text-foreground">
+                <span className="relative z-10 transition-colors duration-300">Examine Systems</span>
+              </a>
+              <a href="#contact" className="inline-flex border-b border-border pb-1 text-sm font-medium uppercase tracking-widest hover:border-foreground transition-colors text-muted-foreground hover:text-foreground">
+                Initiate Contact
+              </a>
+            </div>
+          </div>
+        </motion.div>
+      </div>
 
-      {/* Subtle Background Elements - Not gradients, just very subtle noise or lines */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-20"
-           style={{
-             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-           }}
-      />
     </section>
   );
 };
