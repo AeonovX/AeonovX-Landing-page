@@ -5,17 +5,17 @@ const About = () => {
         {
             id: "P.01",
             title: "Platform Thinking",
-            description: "We build ecosystems, not isolated features. A product solves a problem; a platform changes a behavior."
+            description: "We don't ship features. We build ecosystems. A product solves a problem. A platform changes a behaviour."
         },
         {
             id: "P.02",
             title: "Intelligent Design",
-            description: "Technology should feel like it understands you. Invisible complexity enabling sheer simplicity."
+            description: "Technology should feel like it understands you. Not the other way around. Invisible complexity enabling sheer simplicity."
         },
         {
             id: "P.03",
             title: "Long Arc",
-            description: "Our architectures are built to outlast the moment they were born in. Resilient by design."
+            description: "We don't optimise for quarters. Our architectures are built to outlast the moment they were born in."
         }
     ];
 
@@ -36,7 +36,7 @@ const About = () => {
                     {/* Right Column */}
                     <div className="md:col-span-7 flex flex-col justify-end space-y-8 text-lg text-muted-foreground leading-relaxed">
                         <p>
-                            AeonovX is a technology product studio. We build platforms that do not yet have a clear category — because the most interesting problems rarely do.
+                            AeonovX is a technology product studio. We don't wait for briefs. We build platforms that don't yet have a clear category — because the most interesting problems rarely do.
                         </p>
                         <p>
                             We start from behaviour, not features. From where people are going, not where they are. Our work sits at the intersection of intelligent systems, social technology, and the design of digital experience — engineered in Riga, made for everywhere.

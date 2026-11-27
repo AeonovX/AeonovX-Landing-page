@@ -18,20 +18,20 @@ const Contact = () => {
                 {/* Content Col */}
                 <div className="lg:col-span-8 p-6 md:p-12 xl:p-24 flex flex-col justify-center bg-secondary">
                     <h2 className="text-4xl md:text-5xl font-serif tracking-tight mb-8">
-                        If you see the architecture,<br /> initiate contact.
+                        Work with us.
                     </h2>
 
                     <p className="text-lg text-muted-foreground max-w-2xl mb-16 leading-relaxed">
-                        AeonovX opens dialogue for strategic partnerships, capital allocation, and aligned intelligence collaborations. We filter noise. We respond to structural alignment.
+                        We are selective about the conversations we enter — but open to the right ones. If you see something structural in what we're building, reach out.
                     </p>
 
                     <div className="mt-auto">
                         <span className="block font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-4">Direct Channel</span>
                         <a
-                            href="mailto:contact@aeonovx.com"
+                            href="mailto:info@aeonovx.com"
                             className="text-2xl md:text-4xl lg:text-5xl font-serif hover:opacity-50 transition-opacity border-b border-foreground pb-2 inline-block"
                         >
-                            contact@aeonovx.com
+                            info@aeonovx.com
                         </a>
                     </div>
                 </div>

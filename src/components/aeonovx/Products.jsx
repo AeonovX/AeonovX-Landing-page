@@ -64,7 +64,7 @@ const Products = () => {
                             </div>
                         </div>
 
-                        {/* Data/Code Abstract Representation (Replaces Images) */}
+                        {/* Data/Code Abstract Representation */}
                         <div className="lg:col-span-5 bg-secondary flex flex-col p-6 min-h-[400px] md:min-h-auto relative overflow-hidden group">
                             <div className="absolute inset-0 bg-grid opacity-20 pointer-events-none z-0"></div>
 
@@ -74,7 +74,6 @@ const Products = () => {
                             </div>
 
                             <div className="flex-grow flex items-center justify-center relative z-10 w-full h-full">
-                                {/* Minimalist geometry representing the product without using images */}
                                 {index === 0 ? (
                                     <div className="w-48 h-48 border border-foreground rounded-full flex items-center justify-center transition-transform duration-700 group-hover:scale-95">
                                         <div className="w-24 h-24 border border-foreground rounded-full flex items-center justify-center">
